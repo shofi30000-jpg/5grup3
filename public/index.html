@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 SQUAD — Free Fire squad invite</title>
+<meta name="description" content="Send a 5-slot Free Fire squad invite to any UID.">
+<style>
+  :root{
+    --bg:#05070f;
+    --panel:rgba(15,20,36,.78);
+    --line:rgba(120,150,255,.18);
+    --line-strong:rgba(120,150,255,.34);
+    --text:#e8eefb;
+    --muted:#8ea2c6;
+    --cyan:#22d3ee;
+    --blue:#60a5fa;
+    --violet:#a78bfa;
+    --green:#4ade80;
+    --rose:#fb7185;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100dvh;color:var(--text);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 620px at 10% -12%,rgba(37,99,235,.30),transparent 62%),
+      radial-gradient(840px 640px at 112% 4%,rgba(168,85,247,.24),transparent 58%),
+      radial-gradient(700px 500px at 50% 118%,rgba(34,211,238,.12),transparent 60%),
+      var(--bg);
+    padding:28px 18px 56px;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(120,150,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(120,150,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px;font-size:14px}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(167,139,250,.26));
+    border:1px solid var(--line-strong);
+    box-shadow:0 0 26px rgba(34,211,238,.20);
+  }
+  .logo-mark svg{width:20px;height:20px}
+  .logo small{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:600}
+  .pill{
+    font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;
+    color:#9ef0ff;padding:7px 12px;border-radius:999px;
+    background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.32);
+    display:flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+    animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ---------- hero ---------- */
+  .hero{margin-bottom:34px}
+  .hero h1{
+    font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-1.4px;font-weight:900;
+    background:linear-gradient(120deg,#ffffff 12%,#9fe8ff 52%,#c4b5fd 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{margin-top:14px;max-width:620px;color:var(--muted);font-size:15px;line-height:1.65}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;align-items:start}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 26px 70px rgba(0,0,0,.50);
+  }
+  .card + .card{margin-top:18px}
+  .card h2{font-size:15px;letter-spacing:.4px;font-weight:800;display:flex;align-items:center;gap:10px}
+  .card h2 span{
+    font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);padding:3px 8px;border-radius:6px;font-weight:700;
+  }
+  .hint{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* ---------- inputs ---------- */
+  .field{display:flex;gap:10px;margin-top:16px}
+  input[type="text"]{
+    flex:1;min-width:0;background:rgba(6,10,22,.72);border:1px solid var(--line);
+    border-radius:14px;padding:15px 16px;color:var(--text);font-size:16px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.6px;
+    outline:none;transition:border-color .18s,box-shadow .18s,background .18s;
+  }
+  input::placeholder{color:#5c6d8f;letter-spacing:.2px;font-family:'Inter',system-ui,sans-serif}
+  input:focus{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 4px rgba(34,211,238,.10);background:rgba(6,10,22,.9)}
+
+  button{
+    font-family:inherit;font-weight:800;font-size:14px;letter-spacing:.2px;cursor:pointer;
+    border:none;border-radius:14px;padding:15px 20px;color:#03131b;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));
+    transition:transform .12s ease,box-shadow .2s,opacity .2s;
+    box-shadow:0 10px 30px rgba(34,211,238,.22);white-space:nowrap;
+  }
+  button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 36px rgba(34,211,238,.32)}
+  button:active:not(:disabled){transform:translateY(0)}
+  button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  button.ghost{
+    background:rgba(120,150,255,.10);color:#cbd8f2;border:1px solid var(--line);
+    box-shadow:none;padding:12px 16px;font-size:13px;
+  }
+  button.ghost:hover:not(:disabled){background:rgba(120,150,255,.18);box-shadow:none;transform:none}
+
+  /* ---------- batch ---------- */
+  .batch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media (max-width:520px){.batch-grid{grid-template-columns:1fr}}
+  .batch-grid input{padding:13px 14px;font-size:15px}
+
+  /* ---------- link box ---------- */
+  .linkbox{
+    margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:rgba(6,10,22,.72);border:1px dashed var(--line-strong);border-radius:14px;padding:12px 14px;
+  }
+  .linkbox code{
+    flex:1;min-width:180px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;
+    color:#9fe8ff;word-break:break-all;line-height:1.5;
+  }
+
+  /* ---------- results ---------- */
+  #log{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .row{
+    display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;
+    background:rgba(8,13,26,.66);border:1px solid var(--line);
+    animation:slidein .22s ease both;
+  }
+  @keyframes slidein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row .who{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700;flex:1;
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .status{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+    padding:5px 9px;border-radius:8px;white-space:nowrap}
+  .status.ok{color:#86efac;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35)}
+  .status.bad{color:#fda4af;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35)}
+  .status.run{color:#a5f3fc;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35)}
+  .row .msg{width:100%;font-size:12px;color:#fda4af;margin-top:2px;word-break:break-word}
+
+  .empty{color:#5f7093;font-size:13px;padding:16px 4px;text-align:center}
+  footer{margin-top:40px;color:#5f7093;font-size:12px;text-align:center;line-height:1.7}
+  footer a{color:#8fb6ff;text-decoration:none}
+  .spin{display:inline-block;width:14px;height:14px;border-radius:50%;
+    border:2px solid rgba(3,19,27,.3);border-top-color:#03131b;animation:spin .7s linear infinite;
+    vertical-align:-2px;margin-right:7px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9fe8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>
+        </svg>
+      </div>
+      <div>5 SQUAD<small>FREE FIRE INVITE TOOL</small></div>
+    </div>
+    <div class="pill"><i></i> online</div>
+  </header>
+
+  <section class="hero">
+    <h1>Five-slot squad.<br>One tap invite.</h1>
+    <p>Start the bot once and it stays logged in — every invite after that reuses the live session, so squad opens and the invite go out fast. Or share a direct link — anyone who opens it fires the invite.</p>
+  </section>
+
+  <div class="card" style="margin-bottom:18px">
+    <h2>Bot session <span id="session-badge">not started</span></h2>
+    <p class="hint">First start logs in and keeps the online connection open. After that, <code style="color:#9fe8ff">/group?uid=…</code> sends straight from that logged-in session.</p>
+    <div class="field" style="margin-top:14px">
+      <button id="start-bot">Start bot</button>
+      <button class="ghost" id="reset-bot">Reset session</button>
+    </div>
+    <div id="session-info" class="hint"></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Send an invite <span>single uid</span></h2>
+        <p class="hint">Runs on the server — a few seconds once the bot session is started.</p>
+        <div class="field">
+          <input id="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="Target UID  ·  e.g. 1234567890">
+          <button id="send">Send invite</button>
+        </div>
+        <div id="single-result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Batch <span>up to 5 uids</span></h2>
+        <p class="hint">Same logged-in session, one 5-slot squad invite per UID, in order.</p>
+        <div class="batch-grid">
+          <input class="batch" type="text" inputmode="numeric" autocomplete="off" placeholder="UID 1">
+          <input class="batch" type="text" inputmode="numeric" autocomplete="off" placeholder="UID 2">
+          <input class="batch" type="text" inputmode="numeric" autocomplete="off" placeholder="UID 3">
+          <input class="batch" type="text" inputmode="numeric" autocomplete="off" placeholder="UID 4">
+          <input class="batch" type="text" inputmode="numeric" autocomplete="off" placeholder="UID 5">
+          <button id="send-batch" class="ghost" style="grid-column:1/-1">Send all</button>
+        </div>
+        <div id="batch-result"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Direct link <span>share it</span></h2>
+        <p class="hint">Anyone who opens this URL triggers the invite for that UID.</p>
+        <div class="linkbox">
+          <code id="direct-link">/group?uid=</code>
+          <button class="ghost" id="copy">Copy</button>
+        </div>
+        <p class="hint" style="margin-top:12px">Hit it with a browser and you get a result page. Call it like an API: <code style="color:#9fe8ff">/api/group?uid=…&amp;format=json</code></p>
+      </div>
+
+      <div class="card">
+        <h2>Activity</h2>
+        <div id="log"><div class="empty">No requests yet.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Login once → session reused → squad → invite → leave. <code>/group?uid=…&amp;fast=1</code> trims the wait.<br>
+    Built for Vercel · <a href="/group?uid=">/group?uid=…</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var uidInput = document.getElementById('uid');
+  var linkEl = document.getElementById('direct-link');
+  var logEl = document.getElementById('log');
+  var sendBtn = document.getElementById('send');
+  var singleEl = document.getElementById('single-result');
+  var batchEl = document.getElementById('batch-result');
+
+  function directUrl() {
+    var u = (uidInput.value || '').trim();
+    return location.origin + '/group?uid=' + encodeURIComponent(u);
+  }
+  function refreshLink() { linkEl.textContent = directUrl(); }
+  uidInput.addEventListener('input', refreshLink);
+  refreshLink();
+
+  function addRow(container, uid, state, text, ms) {
+    if (container === logEl) {
+      var empty = container.querySelector('.empty');
+      if (empty) empty.remove();
+    }
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<span class="who"></span>' +
+      '<span class="t"></span>' +
+      '<span class="status ' + state + '"></span>';
+    row.querySelector('.who').textContent = uid;
+    row.querySelector('.status').textContent = text;
+    if (ms != null) row.querySelector('.t').textContent = (ms / 1000).toFixed(1) + 's';
+    if (container !== logEl) container.innerHTML = '';
+    container.appendChild(row);
+    return row;
+  }
+
+  function setRow(row, state, text, ms, msg) {
+    row.querySelector('.status').className = 'status ' + state;
+    row.querySelector('.status').textContent = text;
+    if (ms != null) row.querySelector('.t').textContent = (ms / 1000).toFixed(1) + 's';
+    var old = row.querySelector('.msg');
+    if (old) old.remove();
+    if (msg) {
+      var m = document.createElement('div');
+      m.className = 'msg'; m.textContent = msg; row.appendChild(m);
+    }
+  }
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('request timed out')); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); },
+                   function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  async function callSingle(uid) {
+    var res = await withTimeout(fetch('/api/group?uid=' + encodeURIComponent(uid) + '&format=json', {
+      headers: { 'X-Requested-With': 'fetch' }
+    }), 75000);
+    return res.json();
+  }
+
+  async function callBatch(uids) {
+    var res = await withTimeout(fetch('/api/invite', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uids: uids })
+    }), 75000);
+    return res.json();
+  }
+
+  var sessionBadge = document.getElementById('session-badge');
+  var sessionInfo = document.getElementById('session-info');
+  var startBtn = document.getElementById('start-bot');
+  var resetBtn = document.getElementById('reset-bot');
+
+  function fmtAgo(s) {
+    if (s == null) return '';
+    if (s < 60) return s + 's';
+    if (s < 3600) return Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+    return Math.floor(s / 3600) + 'h ' + Math.floor((s % 3600) / 60) + 'm';
+  }
+
+  function paintStatus(st) {
+    if (!st || !st.logged_in) {
+      sessionBadge.textContent = 'not started';
+      sessionInfo.textContent = 'Click "Start bot" to log in now — or just send an invite and it logs in on that request.';
+      return;
+    }
+    var acc = st.account || {};
+    var parts = [];
+    if (acc.name) parts.push(acc.name);
+    if (acc.uid) parts.push('UID ' + acc.uid);
+    if (acc.region) parts.push(acc.region);
+    sessionBadge.textContent = st.alive ? 'logged in · live' : 'logged in · socket down';
+    sessionInfo.textContent = parts.join(' · ') +
+      (st.uptime_s != null ? ' — up ' + fmtAgo(st.uptime_s) : '') +
+      (st.alive ? '' : ' (next invite reconnects automatically)');
+  }
+
+  async function refreshStatus() {
+    try {
+      var res = await fetch('/api/status', { headers: { 'X-Requested-With': 'fetch' } });
+      paintStatus(await res.json());
+    } catch (e) { /* ignore */ }
+  }
+
+  startBtn.addEventListener('click', async function () {
+    startBtn.disabled = true;
+    startBtn.innerHTML = '<span class="spin"></span>logging in…';
+    try {
+      var res = await withTimeout(fetch('/api/start', { method: 'POST' }), 60000);
+      var data = await res.json();
+      if (!data.ok) {
+        sessionBadge.textContent = 'login failed';
+        sessionInfo.textContent = data.error || 'login failed';
+      } else {
+        await refreshStatus();
+        if (data.elapsed_ms != null) {
+          sessionInfo.textContent += ' · logged in in ' + (data.elapsed_ms / 1000).toFixed(1) + 's';
+        }
+      }
+    } catch (err) {
+      sessionBadge.textContent = 'login error';
+      sessionInfo.textContent = String(err.message || err);
+    } finally {
+      startBtn.disabled = false;
+      startBtn.textContent = 'Start bot';
+    }
+  });
+
+  resetBtn.addEventListener('click', async function () {
+    resetBtn.disabled = true;
+    try {
+      await fetch('/api/reset', { method: 'POST' });
+      await refreshStatus();
+    } catch (e) { /* ignore */ }
+    finally { resetBtn.disabled = false; }
+  });
+
+  refreshStatus();
+  setInterval(refreshStatus, 20000);
+
+  sendBtn.addEventListener('click', async function () {
+    var uid = (uidInput.value || '').trim();
+    if (!/^\d+$/.test(uid) || parseInt(uid, 10) <= 0) {
+      addRow(singleEl, '—', 'bad', 'invalid uid');
+      return;
+    }
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<span class="spin"></span>sending…';
+    var row = addRow(singleEl, uid, 'run', 'running');
+    var rowLog = addRow(logEl, uid, 'run', 'running');
+    try {
+      var data = await callSingle(uid);
+      var hit = (data.results || []).filter(function (r) { return String(r.uid) === uid; })[0];
+      var ok = !!(hit && hit.ok);
+      var ms = (hit && hit.ms) || data.elapsed_ms;
+      setRow(row, ok ? 'ok' : 'bad', ok ? 'sent' : 'failed', ms, ok ? null : (data.error || (hit && hit.error) || 'failed'));
+      setRow(rowLog, ok ? 'ok' : 'bad', ok ? 'sent' : 'failed', ms, ok ? null : (data.error || (hit && hit.error)));
+    } catch (err) {
+      setRow(row, 'bad', 'error', null, String(err.message || err));
+      setRow(rowLog, 'bad', 'error', null, String(err.message || err));
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send invite';
+      refreshStatus();
+    }
+  });
+
+  document.getElementById('send-batch').addEventListener('click', async function () {
+    var btn = this;
+    var uids = [].slice.call(document.querySelectorAll('.batch'))
+      .map(function (i) { return i.value.trim(); })
+      .filter(function (v) { return v.length; });
+    if (!uids.length) { addRow(batchEl, '—', 'bad', 'add at least one uid'); return; }
+    if (uids.length > 5) { addRow(batchEl, '—', 'bad', 'max 5 uids'); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>running ' + uids.length + '…';
+    batchEl.innerHTML = '';
+    var rows = {};
+    uids.forEach(function (u) { rows[u] = addRow(batchEl, u, 'run', 'queued'); });
+    var logRow = addRow(logEl, uids.length + ' uids', 'run', 'running');
+
+    try {
+      var data = await callBatch(uids);
+      var anyOk = false;
+      (data.results || []).forEach(function (r) {
+        var rr = rows[String(r.uid)];
+        if (!rr) return;
+        if (r.ok) anyOk = true;
+        setRow(rr, r.ok ? 'ok' : 'bad', r.ok ? 'sent' : 'failed', r.ms, r.ok ? null : r.error);
+      });
+      if (data.error) addRow(batchEl, 'batch', 'bad', data.error);
+      setRow(logRow, anyOk ? 'ok' : 'bad', anyOk ? 'done' : 'failed', data.elapsed_ms, data.error || null);
+    } catch (err) {
+      setRow(logRow, 'bad', 'error', null, String(err.message || err));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send all';
+      refreshStatus();
+    }
+  });
+
+  document.getElementById('copy').addEventListener('click', async function () {
+    var btn = this;
+    var text = directUrl();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    btn.textContent = 'Copied';
+    setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+  });
+})();
+</script>
+</body>
+</html>
